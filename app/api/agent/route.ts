@@ -8,7 +8,7 @@ import { CATALOG } from '@/src/models';
 export const maxDuration = 60; // Hobby: максимум 300 с
 
 const agent = new ToolLoopAgent({
-  model: google(process.env.GEMINI_MODEL || CATALOG['gemini-2.5-flash'].id), // дешева Flash-модель із безкоштовним рівнем
+  model: google(process.env.GEMINI_MODEL || CATALOG['gemini-3.5-flash-lite'].id), // актуальна Flash-модель із безкоштовним рівнем
   instructions: 'Для поточного часу використовуй інструмент getTime.',
   tools: {
     getTime: tool({
@@ -22,12 +22,16 @@ const agent = new ToolLoopAgent({
 });
 
 export async function GET() {
-  return Response.json({
-    status: 'ok',
-    endpoint: '/api/agent',
-    method: 'POST',
-    example: { prompt: 'Котра зараз година?' },
-  });
+  return Response.json(
+    {
+      status: 'ok',
+      endpoint: '/api/agent',
+      method: 'POST',
+      model: process.env.GEMINI_MODEL || CATALOG['gemini-3.5-flash-lite'].id,
+      example: { prompt: 'Котра зараз година?' },
+    },
+    { headers: { 'Content-Type': 'application/json; charset=utf-8' } },
+  );
 }
 
 export async function POST(req: Request) {

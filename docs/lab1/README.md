@@ -33,7 +33,7 @@
 - **У main злито:** реалізацію ендпоінта за контрактом (базовий коміт `51e3e52`, контрактний тест `tests/health.test.ts`)
 
 ## Деплой і траси
-- **Ендпоінт у коді:** `app/api/agent/route.ts` (GET-перевірка готовності та POST із `ToolLoopAgent` + `getTime`, модель за замовчуванням через `process.env.GEMINI_MODEL || CATALOG['gemini-2.5-flash'].id`).
+- **Ендпоінт у коді:** `app/api/agent/route.ts` (GET-перевірка готовності та POST із `ToolLoopAgent` + `getTime`, модель за замовчуванням через `process.env.GEMINI_MODEL || CATALOG['gemini-3.5-flash-lite'].id`).
 - **Заявлена адреса Vercel:** `https://agentic-course-lab1.vercel.app/api/agent` — **очікує живого деплою** (попередньо повертала 404, записи деплою в GitHub Deployments були відсутні; для активації необхідно підключити репозиторій до Vercel і задати `GOOGLE_GENERATIVE_AI_API_KEY`, `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_BASE_URL`).
 - **Система трасування:** Langfuse Cloud (`src/otel/langfuse.ts` + `instrumentation.node.ts`), спани надсилаються при реальних викликах `POST /api/agent`.
 - **Локальні скріншоти в репозиторії:** [docs/lab1/traces/](traces/) (ілюстративні макети попередньої здачі; справжні траси необхідно зняти з кабінету Langfuse Cloud після реального деплою на Vercel).
