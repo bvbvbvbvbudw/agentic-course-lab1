@@ -1,11 +1,11 @@
 # Підключення MCP-сервера до агента кодування та застосунку
 
-- Специфікація сервера: [`docs/lab2/mcp-spec.md`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/docs/lab2/mcp-spec.md)
-- Код сервера: [`src/mcp/server.ts`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/src/mcp/server.ts)
-- Інструменти та схеми: [`src/mcp/tools.ts`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/src/mcp/tools.ts)
-- Конфігурація агента: [`.mcp.json`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/.mcp.json)
-- Демо підключення: [`scripts/mcp-demo.ts`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/scripts/mcp-demo.ts)
-- Траса викликів: [`docs/lab2/traces/mcp-calls.jsonl`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/docs/lab2/traces/mcp-calls.jsonl)
+- Специфікація сервера: [`docs/lab2/mcp-spec.md`](mcp-spec.md)
+- Код сервера: [`src/mcp/server.ts`](../../src/mcp/server.ts)
+- Інструменти та схеми: [`src/mcp/tools.ts`](../../src/mcp/tools.ts)
+- Конфігурація агента: [`.mcp.json`](../../.mcp.json)
+- Демо підключення: [`scripts/mcp-demo.ts`](../../scripts/mcp-demo.ts)
+- Траса викликів: [`docs/lab2/traces/mcp-calls.jsonl`](traces/mcp-calls.jsonl)
 
 ## 1. Бік 1 — Агент кодування
 Сервер `lab2-corpus` підключено до агента кодування (Claude Code / Gemini CLI) через стандартний транспорт `stdio` та файл конфігурації `.mcp.json` у корені проєкту:

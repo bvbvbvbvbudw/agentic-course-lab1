@@ -1,12 +1,12 @@
 # Ембедінги та індексація документів
 
-- Колекція: [`corpus/`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/corpus/) (16 документів)
-- Модуль фрагментації: [`src/rag/chunk.ts`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/src/rag/chunk.ts)
-- Модуль ембедінгів: [`src/rag/embed.ts`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/src/rag/embed.ts)
-- Сховище індексу: [`src/rag/store.ts`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/src/rag/store.ts)
-- Скрипт індексації: [`scripts/build-index.ts`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/scripts/build-index.ts)
-- Згенерований індекс: [`data/index.json`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/data/index.json)
-- Тести індексу: [`tests/index.test.ts`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/tests/index.test.ts)
+- Колекція: [`corpus/`](../../corpus/) (16 документів)
+- Модуль фрагментації: [`src/rag/chunk.ts`](../../src/rag/chunk.ts)
+- Модуль ембедінгів: [`src/rag/embed.ts`](../../src/rag/embed.ts)
+- Сховище індексу: [`src/rag/store.ts`](../../src/rag/store.ts)
+- Скрипт індексації: [`scripts/build-index.ts`](../../scripts/build-index.ts)
+- Згенерований індекс: [`data/index.json`](../../data/index.json)
+- Тести індексу: [`tests/index.test.ts`](../../tests/index.test.ts)
 
 ## 1. Колекція
 Колекція містить 16 документів у форматі Markdown (`doc-01.md` ... `doc-16.md`), загальним обсягом 33 035 байт (266 рядків). Усі документи ліцензовані під відкритими ліцензіями (CC BY 4.0 / MIT) і не містять конфіденційних даних.

@@ -6,7 +6,7 @@
 
 | Артефакт | Інструмент A (Claude Code) | Інструмент B (OpenCode) | Доказ |
 |---|---|---|---|
-| AGENTS.md | потрібна адаптація: рядок `@AGENTS.md` у `CLAUDE.md` | працює без змін: читає `AGENTS.md` із кореня | [CLAUDE.md](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/CLAUDE.md), [AGENTS.md](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/AGENTS.md) |
+| AGENTS.md | потрібна адаптація: рядок `@AGENTS.md` у `CLAUDE.md` | працює без змін: читає `AGENTS.md` із кореня | [CLAUDE.md](../../CLAUDE.md), [AGENTS.md](../../AGENTS.md) |
 | Режим плану | працює без змін: вбудований режим планування (plan mode) | потрібна адаптація: запуск в ізольованому режимі без дозволів на запис | гілки `lab1/health-*` |
 | Журнал дій (формат із 6 полів) | потрібна адаптація: подія `PostToolUse` у `.claude/settings.json` | потрібна адаптація: плагін `.opencode/plugins/agent-log.js` (`tool.execute.after`) | `.agent-log/*.jsonl` |
 | Навичка | читає з `.claude/skills/` | читає з `.agents/skills/` (після `sync-skills`) | крок 04 |

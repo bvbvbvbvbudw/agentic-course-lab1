@@ -1,9 +1,9 @@
 # Калібрування судді: згода з власною розміткою (Judge Calibration)
 
-- Банк випадків розмітки: [`docs/lab3/judge-cases.jsonl`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/docs/lab3/judge-cases.jsonl) (20 випадків: 14 робочих, 6 відкладених holdout)
-- Скрипт калібрування: [`scripts/judge/calibrate.ts`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/scripts/judge/calibrate.ts)
-- Розрахунок каппи Коена: [`scripts/kappa.ts`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/scripts/kappa.ts)
-- Збережені вердикти судді: [`docs/lab3/verdicts/judge.jsonl`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/docs/lab3/verdicts/judge.jsonl)
+- Банк випадків розмітки: [`docs/lab3/judge-cases.jsonl`](judge-cases.jsonl) (20 випадків: 14 робочих, 6 відкладених holdout)
+- Скрипт калібрування: [`scripts/judge/calibrate.ts`](../../scripts/judge/calibrate.ts)
+- Розрахунок каппи Коена: [`scripts/kappa.ts`](../../scripts/kappa.ts)
+- Збережені вердикти судді: [`docs/lab3/verdicts/judge.jsonl`](verdicts/judge.jsonl)
 
 ## 1. Рубрика (один вимір — один суддя)
 Згідно з гайдлайнами Anthropic, суддя не оцінює все «одним махом», а розбитий на ізольовані виміри:

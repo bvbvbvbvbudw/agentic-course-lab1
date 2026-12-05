@@ -1,8 +1,8 @@
 # Базова лінія відповідей без пошуку (Baseline)
 
 - Дата зняття: 2026-10-12
-- Набір запитів: [`docs/lab2/golden/queries.jsonl`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/docs/lab2/golden/queries.jsonl) (20 запитів)
-- Скрипт зняття: [`scripts/baseline.ts`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/scripts/baseline.ts)
+- Набір запитів: [`docs/lab2/golden/queries.jsonl`](golden/queries.jsonl) (20 запитів)
+- Скрипт зняття: [`scripts/baseline.ts`](../../scripts/baseline.ts)
 - Модель: базова модель без RAG-контексту (нуль документів у промпті)
 
 ## 1. Методика

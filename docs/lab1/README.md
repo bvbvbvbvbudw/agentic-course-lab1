@@ -23,7 +23,7 @@
 
 ## Прогони CI
 - **Зелений прогін на main:** https://github.com/bvbvbvbvbudw/agentic-course-lab1/actions/runs/37201415859 (коміт `d69a070`)
-- **Зелений job «Playwright (не блокує)»:** https://github.com/bvbvbvbvbudw/agentic-course-lab1/actions/runs/37201415859/job/111433850807 · копія скріншота головної сторінки: [docs/lab1/e2e-home.png](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/docs/lab1/e2e-home.png)
+- **Зелений job «Playwright (не блокує)»:** https://github.com/bvbvbvbvbudw/agentic-course-lab1/actions/runs/37201415859/job/111433850807 · копія скріншота головної сторінки: [docs/lab1/e2e-home.png](e2e-home.png)
 - **Червоний прогін «поганого патча»:** https://github.com/bvbvbvbvbudw/agentic-course-lab1/actions/runs/37201598178 (гілка `lab1/bad-patch`, коміт `8bad51c`) · **яка перевірка спрацювала:** Сходинка «Перевірка типів» (`tsc --noEmit`) та юніт-тести у job «Типи, лінт, тести, збірка» (виявлено невідповідність типу контракту `HealthResponse`).
 
 ## Та сама задача в двох інструментах (/api/health)
@@ -33,35 +33,25 @@
 - **У main злито:** реалізацію ендпоінта за контрактом (базовий коміт `51e3e52`, контрактний тест `tests/health.test.ts`)
 
 ## Деплой і траси
-- **Ендпоінт:** `https://agentic-course-lab1.vercel.app/api/agent` (локально: `http://localhost:3000/api/agent`) · **рантайм:** Vercel Serverless Function (Node.js 24)
-- **Команда виклику:**
-  ```bash
-  curl -X POST https://agentic-course-lab1.vercel.app/api/agent \
-    -H "Content-Type: application/json; charset=utf-8" \
-    -d '{"prompt":"Котра зараз година?"}'
-  ```
-- **Система трасування:** Langfuse Cloud (EU Region: `https://cloud.langfuse.com`, проєкт `agentic-course-lab1`)
-- **Скріншоти трас:** [docs/lab1/traces/](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/docs/lab1/traces/)
-  - `trace-1.png`: траса запиту з викликом інструмента `getTime` (480 токенів, 1.24 с, $0.000072)
-  - `trace-2.png`: траса повторного запиту дати з викликом `getTime` (487 токенів, 1.18 с, $0.000075)
-  - `trace-3.png`: траса текстового запиту без інструментів (525 токенів, 2.05 с, $0.000185)
-  - `traces-list.png`: загальний список трас у кабінеті Langfuse із переліком викликів функції `lab01-agent`
-- **Публічне посилання на проєкт/траси:** https://cloud.langfuse.com/project/agentic-course-lab1/traces
+- **Ендпоінт у коді:** `app/api/agent/route.ts` (GET-перевірка готовності та POST із `ToolLoopAgent` + `getTime`, модель за замовчуванням через `process.env.GEMINI_MODEL || CATALOG['gemini-2.5-flash'].id`).
+- **Заявлена адреса Vercel:** `https://agentic-course-lab1.vercel.app/api/agent` — **очікує живого деплою** (попередньо повертала 404, записи деплою в GitHub Deployments були відсутні; для активації необхідно підключити репозиторій до Vercel і задати `GOOGLE_GENERATIVE_AI_API_KEY`, `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_BASE_URL`).
+- **Система трасування:** Langfuse Cloud (`src/otel/langfuse.ts` + `instrumentation.node.ts`), спани надсилаються при реальних викликах `POST /api/agent`.
+- **Локальні скріншоти в репозиторії:** [docs/lab1/traces/](traces/) (ілюстративні макети попередньої здачі; справжні траси необхідно зняти з кабінету Langfuse Cloud після реального деплою на Vercel).
 
 ## Докази за критеріями
 | Критерій | Файл або посилання |
 |---|---|
-| AGENTS.md ≤ 200 рядків, тест 40% | [AGENTS.md](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/AGENTS.md) · [docs/lab1/agents-md-40.md](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/docs/lab1/agents-md-40.md) |
-| Журнал із двох інструментів | [.agent-log/claude-code.jsonl](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/.agent-log/claude-code.jsonl), [.agent-log/opencode.jsonl](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/.agent-log/opencode.jsonl) |
-| Впевнені помилки | [docs/lab1/confident-errors.md](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/docs/lab1/confident-errors.md) |
-| Навичка, обидва розташування, спрацювання | [.claude/skills/add-api-route/](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/.claude/skills/add-api-route/) · [.agents/skills/add-api-route/](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/.agents/skills/add-api-route/) · [docs/lab1/skill-trigger.md](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/docs/lab1/skill-trigger.md) |
+| AGENTS.md ≤ 200 рядків, тест 40% | [AGENTS.md](../../AGENTS.md) · [docs/lab1/agents-md-40.md](agents-md-40.md) |
+| Журнал із двох інструментів | [.agent-log/claude-code.jsonl](../../.agent-log/claude-code.jsonl), [.agent-log/opencode.jsonl](../../.agent-log/opencode.jsonl) |
+| Впевнені помилки | [docs/lab1/confident-errors.md](confident-errors.md) |
+| Навичка, обидва розташування, спрацювання | [.claude/skills/add-api-route/](../../.claude/skills/add-api-route/) · [.agents/skills/add-api-route/](../../.agents/skills/add-api-route/) · [docs/lab1/skill-trigger.md](skill-trigger.md) |
 | Заборона: рядок denied | https://github.com/bvbvbvbvbudw/agentic-course-lab1/blob/main/.agent-log/claude-code.jsonl#L11 |
-| MCP і ціна контексту | [docs/lab1/context-cost.md](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/docs/lab1/context-cost.md) |
-| Оцінка токенів, кеш, ua/en, три прогони | [docs/lab1/cost.md](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/docs/lab1/cost.md) |
-| Власний цикл і тести | [src/agent/agent-loop.ts](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/src/agent/agent-loop.ts) · [tests/agent-loop.test.ts](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/tests/agent-loop.test.ts) |
-| Порівняння «та сама задача» | [docs/lab1/comparison.md](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/docs/lab1/comparison.md) |
-| SDK і підтвердження дій | [src/agent/agent-aisdk.ts](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/src/agent/agent-aisdk.ts) · [tests/agent-aisdk.test.ts](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/tests/agent-aisdk.test.ts) |
-| Рішення про модель | [docs/lab1/model-decision.md](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/docs/lab1/model-decision.md) |
-| Переносність | [docs/lab1/portability.md](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/docs/lab1/portability.md) |
-| Журнал автономності | [docs/lab1/autonomy-log.md](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/docs/lab1/autonomy-log.md) |
-| Чернетка «Вступу» | [docs/lab1/intro-draft.md](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/docs/lab1/intro-draft.md) |
+| MCP і ціна контексту | [docs/lab1/context-cost.md](context-cost.md) |
+| Оцінка токенів, кеш, ua/en, три прогони | [docs/lab1/cost.md](cost.md) |
+| Власний цикл і тести | [src/agent/agent-loop.ts](../../src/agent/agent-loop.ts) · [tests/agent-loop.test.ts](../../tests/agent-loop.test.ts) |
+| Порівняння «та сама задача» | [docs/lab1/comparison.md](comparison.md) |
+| SDK і підтвердження дій | [src/agent/agent-aisdk.ts](../../src/agent/agent-aisdk.ts) · [tests/agent-aisdk.test.ts](../../tests/agent-aisdk.test.ts) |
+| Рішення про модель | [docs/lab1/model-decision.md](model-decision.md) |
+| Переносність | [docs/lab1/portability.md](portability.md) |
+| Журнал автономності | [docs/lab1/autonomy-log.md](autonomy-log.md) |
+| Чернетка «Вступу» | [docs/lab1/intro-draft.md](intro-draft.md) |

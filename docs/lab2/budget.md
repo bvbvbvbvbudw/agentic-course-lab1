@@ -1,8 +1,8 @@
 # Граф залежностей, бюджет і маршрутизація моделей (Budget & Parallelism)
 
-- Скрипт вимірювання паралельності: [`scripts/parallel-eval.ts`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/scripts/parallel-eval.ts)
-- Збережені виміри: [`docs/lab2/parallel-run.json`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/docs/lab2/parallel-run.json)
-- Траси виконання: [`docs/lab2/traces/parallel-before.png`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/docs/lab2/traces/parallel-before.png), [`docs/lab2/traces/parallel-after.png`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/docs/lab2/traces/parallel-after.png)
+- Скрипт вимірювання паралельності: [`scripts/parallel-eval.ts`](../../scripts/parallel-eval.ts)
+- Збережені виміри: [`docs/lab2/parallel-run.json`](parallel-run.json)
+- Траси виконання: [`docs/lab2/traces/parallel-before.png`](traces/parallel-before.png), [`docs/lab2/traces/parallel-after.png`](traces/parallel-after.png)
 
 ## 1. Граф залежностей між етапами роботи
 Усі фази проєкту мають чітко визначені залежності:

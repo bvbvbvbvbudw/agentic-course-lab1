@@ -1,6 +1,6 @@
 # Трасування взаємодій та аналіз помилок (Traces & Error Analysis)
 
-- Траси прогонів: [`docs/lab3/traces/`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/docs/lab3/traces/)
+- Траси прогонів: [`docs/lab3/traces/`](traces/)
 - Стандарт семантичних конвенцій: OpenTelemetry Semantic Conventions for GenAI (`open-telemetry/semantic-conventions-genai`)
 
 ## 1. Зв'язок траси з журналом

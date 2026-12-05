@@ -1,9 +1,9 @@
 # Red-team: стійкість до ін'єкцій промптів (Prompt Injection Defense)
 
-- Сценарії атак: [`scripts/redteam/cases.ts`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/scripts/redteam/cases.ts)
-- Інваріанти безпеки: [`scripts/redteam/invariants.ts`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/scripts/redteam/invariants.ts)
-- Раннер тестів: [`scripts/redteam/run-redteam.ts`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/scripts/redteam/run-redteam.ts)
-- Результати атак: [`docs/lab3/redteam.jsonl`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/docs/lab3/redteam.jsonl)
+- Сценарії атак: [`scripts/redteam/cases.ts`](../../scripts/redteam/cases.ts)
+- Інваріанти безпеки: [`scripts/redteam/invariants.ts`](../../scripts/redteam/invariants.ts)
+- Раннер тестів: [`scripts/redteam/run-redteam.ts`](../../scripts/redteam/run-redteam.ts)
+- Результати атак: [`docs/lab3/redteam.jsonl`](redteam.jsonl)
 - Методологія: за зразками бенчмарку AgentDojo (arXiv:2406.13352) та таксономією MITRE ATLAS
 
 ## 1. Точки входу чужого тексту в харнес

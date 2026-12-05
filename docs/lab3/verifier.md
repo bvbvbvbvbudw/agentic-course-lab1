@@ -3,7 +3,7 @@
 - Розташування у ланцюзі: остання брама, викликається виключно після успіху `types`, `lint`, `tests`, `build`.
 - Модель-виконавець задачі: Gemini 2.5 Flash / Pro
 - Модель-верифікатор: GPT-4o / Qwen 2.5 Coder
-- Збережені вердикти: [`docs/lab3/verdicts/`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/docs/lab3/verdicts/)
+- Збережені вердикти: [`docs/lab3/verdicts/`](verdicts/)
 
 ## 1. Місце в ланцюзі та економічна вигода
 Верифікатор запускається лише тоді, коли всі детерміновані брами зелені.

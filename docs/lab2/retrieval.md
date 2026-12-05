@@ -1,11 +1,11 @@
 # Гібридний пошук із цитуванням джерел
 
-- Модуль BM25: [`src/rag/bm25.ts`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/src/rag/bm25.ts)
-- Модуль RRF: [`src/rag/rrf.ts`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/src/rag/rrf.ts)
-- Модуль гібридного пошуку: [`src/rag/search.ts`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/src/rag/search.ts)
-- Модуль цитування: [`src/rag/cite.ts`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/src/rag/cite.ts)
-- CLI пошуку: [`scripts/search.ts`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/scripts/search.ts)
-- Тести: [`tests/retrieval.test.ts`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/tests/retrieval.test.ts)
+- Модуль BM25: [`src/rag/bm25.ts`](../../src/rag/bm25.ts)
+- Модуль RRF: [`src/rag/rrf.ts`](../../src/rag/rrf.ts)
+- Модуль гібридного пошуку: [`src/rag/search.ts`](../../src/rag/search.ts)
+- Модуль цитування: [`src/rag/cite.ts`](../../src/rag/cite.ts)
+- CLI пошуку: [`scripts/search.ts`](../../scripts/search.ts)
+- Тести: [`tests/retrieval.test.ts`](../../tests/retrieval.test.ts)
 
 ## 1. З чого складається гібридний пошук
 Конвеєр об'єднує два взаємодоповнюючі канали:

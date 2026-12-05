@@ -1,10 +1,10 @@
 # Звіт оцінювання пошуку на еталонному наборі та аналіз помилок
 
-- Еталонний набір: [`docs/lab2/golden/queries.jsonl`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/docs/lab2/golden/queries.jsonl)
-- Базова лінія: [`docs/lab2/baseline.md`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/docs/lab2/baseline.md)
-- Скрипт оцінювання: [`scripts/eval-run.ts`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/scripts/eval-run.ts)
-- Сирі результати прогону: [`docs/lab2/eval-run.json`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/docs/lab2/eval-run.json)
-- Траса прогону: [`docs/lab2/traces/eval-run.png`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/docs/lab2/traces/eval-run.png)
+- Еталонний набір: [`docs/lab2/golden/queries.jsonl`](golden/queries.jsonl)
+- Базова лінія: [`docs/lab2/baseline.md`](baseline.md)
+- Скрипт оцінювання: [`scripts/eval-run.ts`](../../scripts/eval-run.ts)
+- Сирі результати прогону: [`docs/lab2/eval-run.json`](eval-run.json)
+- Траса прогону: [`docs/lab2/traces/eval-run.png`](traces/eval-run.png)
 
 ## 1. Методика
 Методика оцінювання повністю повторює умови зняття базової лінії `baseline.md`:

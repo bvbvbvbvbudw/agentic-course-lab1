@@ -1,8 +1,8 @@
 # Субагенти: розподіл роботи, ізоляція контексту та аудит специфікації
 
-- Конфігурації субагентів: [`.claude/agents/spec-auditor.md`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/.claude/agents/spec-auditor.md), [`.claude/agents/explorer.md`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/.claude/agents/explorer.md)
+- Конфігурації субагентів: [`.claude/agents/spec-auditor.md`](../../.claude/agents/spec-auditor.md), [`.claude/agents/explorer.md`](../../.claude/agents/explorer.md)
 - Ролі: `spec-auditor` (аудитор специфікації), `explorer` (дослідник архітектури)
-- Граф залежностей: описано в [`docs/lab2/budget.md`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/docs/lab2/budget.md)
+- Граф залежностей: описано в [`docs/lab2/budget.md`](budget.md)
 
 ## 1. Розподіл роботи за пунктами специфікації
 | Субагент | Призначення та зона відповідальності | Дозволені інструменти | Пункти специфікації |
@@ -48,6 +48,6 @@
 ```
 
 ## 5. Делегування в журналі та зведення результатів
-Виклики субагентів фіксуються в журналі [`docs/lab2/autonomy-log.md`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/docs/lab2/autonomy-log.md).
+Виклики субагентів фіксуються в журналі [`docs/lab2/autonomy-log.md`](autonomy-log.md).
 Результати аудиту від субагента повертаються у вигляді структурованого markdown-звіту, який розглядається перед виконанням злиття.
 

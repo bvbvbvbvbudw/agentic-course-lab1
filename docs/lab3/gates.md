@@ -1,7 +1,7 @@
 # Ланцюг детермінованих брам якості (CI Gates)
 
-- Конфігурація workflow: [`.github/workflows/gates.yml`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/.github/workflows/gates.yml)
-- Журнал прогонів у репозиторії: [`docs/lab3/runs/`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/docs/lab3/runs/)
+- Конфігурація workflow: [`.github/workflows/gates.yml`](../../.github/workflows/gates.yml)
+- Журнал прогонів у репозиторії: [`docs/lab3/runs/`](runs/)
 
 ## 1. Таблиця брам
 Брами розставлено за принципом зростання вартості та часу обчислень:
@@ -26,5 +26,5 @@
 - **Посилання на знімок прогону:** збережено у `docs/lab3/runs/t-02-1760000000000/run.json`.
 
 ## 4. Зв'язок із фабрикою задач
-Фабрика задач [`scripts/harness/run-task.ts`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/scripts/harness/run-task.ts) використовує ті самі команди з блоку `acceptance`. Зміна отримує дозвіл на розгляд верифікатором лише після того, як увесь ланцюг детермінованих брам стає зеленим.
+Фабрика задач [`scripts/harness/run-task.ts`](../../scripts/harness/run-task.ts) використовує ті самі команди з блоку `acceptance`. Зміна отримує дозвіл на розгляд верифікатором лише після того, як увесь ланцюг детермінованих брам стає зеленим.
 

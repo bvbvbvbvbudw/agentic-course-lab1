@@ -1,10 +1,10 @@
 # Фабрика задач: черга, виконавець та артефакти
 
-- Черга задач: [`docs/lab3/tasks.jsonl`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/docs/lab3/tasks.jsonl) (24 задачі)
-- Виконавець задач: [`scripts/harness/run-task.ts`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/scripts/harness/run-task.ts)
-- Раннер черги: [`scripts/harness/run-queue.ts`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/scripts/harness/run-queue.ts)
-- Артефакти прогонів: [`docs/lab3/runs/`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/docs/lab3/runs/)
-- Тести виконавця (без мережі): [`tests/harness/run-task.test.ts`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/tests/harness/run-task.test.ts)
+- Черга задач: [`docs/lab3/tasks.jsonl`](tasks.jsonl) (24 задачі)
+- Виконавець задач: [`scripts/harness/run-task.ts`](../../scripts/harness/run-task.ts)
+- Раннер черги: [`scripts/harness/run-queue.ts`](../../scripts/harness/run-queue.ts)
+- Артефакти прогонів: [`docs/lab3/runs/`](runs/)
+- Тести виконавця (без мережі): [`tests/harness/run-task.test.ts`](../../tests/harness/run-task.test.ts)
 
 ## 1. Форма задачі
 Усі задачі в черзі `tasks.jsonl` мають фіксовану типізовану форму:

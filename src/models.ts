@@ -184,6 +184,13 @@ export const CATALOG = {
     outputPerMTok: 50,
     pricingUrl: OPENAI_PRICING,
   },
+  'gemini-2.5-flash': {
+    id: 'gemini-2.5-flash',
+    provider: 'google',
+    inputPerMTok: 0.3,
+    outputPerMTok: 2.5,
+    pricingUrl: GOOGLE_PRICING,
+  },
   'gemini-3.5-flash-lite': {
     id: 'gemini-3.5-flash-lite',
     provider: 'google',

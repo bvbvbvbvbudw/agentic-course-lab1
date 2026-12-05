@@ -1,8 +1,8 @@
 # Протокол верифікатора на іншій моделі (Verifier Gate)
 
-- Схема: [`src/verify/schema.ts`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/src/verify/schema.ts)
-- Скрипт перевірки: [`scripts/verify.ts`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/scripts/verify.ts)
-- Вхідний diff для аудиту: [`docs/lab2/verify-input.diff`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/docs/lab2/verify-input.diff)
+- Схема: [`src/verify/schema.ts`](../../src/verify/schema.ts)
+- Скрипт перевірки: [`scripts/verify.ts`](../../scripts/verify.ts)
+- Вхідний diff для аудиту: [`docs/lab2/verify-input.diff`](verify-input.diff)
 - Модель-виконавець: Gemini 2.5 Pro / Flash
 - Модель-верифікатор: GPT-4o / Qwen 2.5 Coder (інша родина моделей для уникнення confirmation bias)
 

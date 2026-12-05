@@ -1,9 +1,9 @@
 # Еталонний набір запитів (Golden Eval Set)
 
-- Джерело істини: [`queries.jsonl`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/docs/lab2/golden/queries.jsonl)
+- Джерело істини: [`queries.jsonl`](golden/queries.jsonl)
 - Дата створення: 2026-10-12 · Дата заморозки: 2026-10-12 · Стан: Заморожено
-- Валідатор схеми: [`scripts/validate-golden.ts`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/scripts/validate-golden.ts)
-- Тести валідатора: [`tests/validate-golden.test.ts`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/tests/validate-golden.test.ts)
+- Валідатор схеми: [`scripts/validate-golden.ts`](../../scripts/validate-golden.ts)
+- Тести валідатора: [`tests/validate-golden.test.ts`](../../tests/validate-golden.test.ts)
 
 ## 1. Загальний огляд набору
 Еталонний набір містить 20 запитів, сформульованих реальною українською мовою інженерного контексту до колекції документів `corpus/`.

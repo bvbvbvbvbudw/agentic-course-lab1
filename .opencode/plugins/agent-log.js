@@ -14,6 +14,8 @@ const brief = (tool, args = {}) => {
   return out
 }
 
+const ENV_TARGET_RE = /(^|[^A-Za-z0-9_$])\.env(\.(local|development|production|test)(\.local)?)?([^.A-Za-z0-9_]|$)/i
+
 export const AgentLog = async ({ directory }) => {
   const dir = path.join(directory, ".agent-log")
   const log = (row) => {
@@ -21,6 +23,21 @@ export const AgentLog = async ({ directory }) => {
     appendFileSync(path.join(dir, "opencode.jsonl"), JSON.stringify(row) + "\n")
   }
   return {
+    "tool.execute.before": async (input, output) => {
+      const args = output?.args ?? input.args ?? {}
+      const target = String(args.filePath ?? args.file_path ?? args.path ?? args.command ?? "")
+      if (ENV_TARGET_RE.test(target) && !target.includes(".env.example")) {
+        log({
+          ts: new Date().toISOString(),
+          tool: input.tool,
+          input: brief(input.tool, args),
+          result: "denied",
+          session: input.sessionID ?? "session-opencode",
+          source: "opencode",
+        })
+        throw new Error("Політика курсу: файли .env читає і змінює людина, не агент.")
+      }
+    },
     "tool.execute.after": async (input) =>
       log({ ts: new Date().toISOString(), tool: input.tool, input: brief(input.tool, input.args), result: "ok", session: input.sessionID ?? "session-opencode", source: "opencode" }),
   }

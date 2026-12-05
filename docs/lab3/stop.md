@@ -1,8 +1,8 @@
 # Автоматичне зупинення: бюджет, таймаут та Circuit Breaker
 
-- Реалізація Circuit Breaker: [`src/harness/breaker.ts`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/src/harness/breaker.ts)
-- Контролер зупинки: [`src/harness/stop.ts`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/src/harness/stop.ts)
-- Журнал спрацювання зупинок: [`docs/lab3/stop-log.jsonl`](file:///Users/bvbvbvbvbudw/Documents/projects/univ/01-lab/docs/lab3/stop-log.jsonl)
+- Реалізація Circuit Breaker: [`src/harness/breaker.ts`](../../src/harness/breaker.ts)
+- Контролер зупинки: [`src/harness/stop.ts`](../../src/harness/stop.ts)
+- Журнал спрацювання зупинок: [`docs/lab3/stop-log.jsonl`](stop-log.jsonl)
 
 ## 1. Три шари захисту від безкінечного циклу
 Харнес реалізує багаторівневий ешелонований захист:
