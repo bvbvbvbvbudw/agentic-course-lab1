@@ -33,10 +33,19 @@
 - **У main злито:** реалізацію ендпоінта за контрактом (базовий коміт `51e3e52`, контрактний тест `tests/health.test.ts`)
 
 ## Деплой і траси
-- **Ендпоінт у коді:** `app/api/agent/route.ts` (GET-перевірка готовності та POST із `ToolLoopAgent` + `getTime`, модель за замовчуванням через `process.env.GEMINI_MODEL || CATALOG['gemini-3.5-flash-lite'].id`).
-- **Заявлена адреса Vercel:** `https://agentic-course-lab1.vercel.app/api/agent` — **очікує живого деплою** (попередньо повертала 404, записи деплою в GitHub Deployments були відсутні; для активації необхідно підключити репозиторій до Vercel і задати `GOOGLE_GENERATIVE_AI_API_KEY`, `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_BASE_URL`).
-- **Система трасування:** Langfuse Cloud (`src/otel/langfuse.ts` + `instrumentation.node.ts`), спани надсилаються при реальних викликах `POST /api/agent`.
-- **Локальні скріншоти в репозиторії:** [docs/lab1/traces/](traces/) (ілюстративні макети попередньої здачі; справжні траси необхідно зняти з кабінету Langfuse Cloud після реального деплою на Vercel).
+- **Живий ендпоінт:** `https://agentic-course-lab1.vercel.app/api/agent` (рантайм Vercel Serverless Function, Node.js, модель `gemini-3.5-flash-lite`)
+- **Команда виклику:**
+  ```bash
+  curl -X POST https://agentic-course-lab1.vercel.app/api/agent \
+    -H "Content-Type: application/json; charset=utf-8" \
+    -d '{"prompt":"Котра зараз година?"}'
+  ```
+- **Система трасування:** Langfuse Cloud (EU Region: `https://cloud.langfuse.com`, організація `Bogdan's ...`, проєкт `My Project`) через OpenTelemetry (`src/otel/langfuse.ts` + `instrumentation.node.ts`)
+- **Справжні скріншоти трас з Langfuse Cloud (`2026-12-05`):** [docs/lab1/traces/](traces/)
+  - `traces-list.png`: таблиця **Tracing** у Langfuse Cloud із 6 root observations (3 ранні помилки `gemini-2.5-flash` та 3 успішні виклики `gemini-3.5-flash-lite`)
+  - `trace-1.png`: траса `11645a4d56d0e50ccd4f86ef...` (`2026-12-05 15:30:40`), запит *«Котра зараз година?»*, виклик інструмента `getTime`, **1.21 s**, **168 tokens**, вартість `$0.000035 + $0.000053`
+  - `trace-2.png`: траса `73f639b1ff1a5e383fec8aa6c...` (`2026-12-05 15:31:58`), запит *«Скільки хвилин лишилось до півночі?»*, виклик інструмента `getTime`, **2.28 s**, **200 tokens**, вартість `$0.000037 + $0.0001`
+  - `trace-3.png`: траса `b9c6f061347b064cf15803c2...` (`2026-12-05 15:32:01`), запит *«Привітайся одним реченням»*, без викликів інструментів, **1.47 s**, **55 tokens**, вартість `$0.000023`
 
 ## Докази за критеріями
 | Критерій | Файл або посилання |
