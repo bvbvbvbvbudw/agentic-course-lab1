@@ -54,7 +54,7 @@
 | Журнал із двох інструментів | [.agent-log/claude-code.jsonl](../../.agent-log/claude-code.jsonl), [.agent-log/opencode.jsonl](../../.agent-log/opencode.jsonl) |
 | Впевнені помилки | [docs/lab1/confident-errors.md](confident-errors.md) |
 | Навичка, обидва розташування, спрацювання | [.claude/skills/add-api-route/](../../.claude/skills/add-api-route/) · [.agents/skills/add-api-route/](../../.agents/skills/add-api-route/) · [docs/lab1/skill-trigger.md](skill-trigger.md) |
-| Заборона: рядок denied | https://github.com/bvbvbvbvbudw/agentic-course-lab1/blob/main/.agent-log/claude-code.jsonl#L11 |
+| Заборона: рядок denied | https://github.com/bvbvbvbvbudw/agentic-course-lab1/blob/main/.agent-log/opencode.jsonl#L9 (автентична сесія OpenCode `ses_db957cea2ffeGflIF27ZlPv8Rf`) |
 | MCP і ціна контексту | [docs/lab1/context-cost.md](context-cost.md) |
 | Оцінка токенів, кеш, ua/en, три прогони | [docs/lab1/cost.md](cost.md) |
 | Власний цикл і тести | [src/agent/agent-loop.ts](../../src/agent/agent-loop.ts) · [tests/agent-loop.test.ts](../../tests/agent-loop.test.ts) |

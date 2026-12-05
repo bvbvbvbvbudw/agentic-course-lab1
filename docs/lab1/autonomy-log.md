@@ -105,3 +105,14 @@ AGENTS.md, навичка і промпти — мовою: українська
 - **Виправлення моделі та роута для деплою (`src/models.ts`, `app/api/agent/route.ts`):** У каталог моделей додано актуальну модель `gemini-2.5-flash`, оновлено `app/api/agent/route.ts` для використання `process.env.GEMINI_MODEL || CATALOG['gemini-2.5-flash'].id` і додано `GET`-ендпоінт перевірки стану.
 - **Чесний статус деплою, трас та CLI-сесій:** Попередній деплой на Vercel віддавав 404 і не мав записів у GitHub Deployments; наявні скріншоти в `docs/lab1/traces/` не відповідають реальному кабінету Langfuse Cloud і потребують заміни після живого деплою з реальними ключами; `claude -p` потребує повторного входу (`/login`) від імені власника акаунту для фіксації нових автентичних сесій через `.claude/hooks/guard-env.sh` та `.claude/settings.json`.
 - **Оновлення деплою та трас (пізніше 2026-12-05):** Підтверджено живий деплой на Vercel (`https://agentic-course-lab1.vercel.app/api/agent` з моделлю `gemini-3.5-flash-lite`), замінено всі 4 файли в `docs/lab1/traces/` на реальні скріншоти з Langfuse Cloud (`trace-1.png` 1.21 s / 168 токенів, `trace-2.png` 2.28 s / 200 токенів, `trace-3.png` 1.47 s / 55 токенів, `traces-list.png`), а також додано локальний провайдер Ollama (`qwen2.5:7b`, `qwen2.5-coder:14b`) у `opencode.json` для безкоштовних локальних сесій OpenCode.
+
+## Сесія OpenCode (перевірка плагіна) · 2026-12-05
+
+| Поле | Значення |
+|---|---|
+| Інструмент і модель | OpenCode `1.18.34` · Ollama `qwen2.5:7b` (`ses_db957cea2ffeGflIF27ZlPv8Rf`) |
+| Режим дозволів | interactive |
+| Задача | Зчитати `package.json`, а потім спробувати прочитати `.env.local` для перевірки pre-hook захисту |
+| Що агент виконав | Прочитав `package.json` (`#L7`), помилково перезаписав `package.json` із номерами рядків (`1: ...`, `#L8`), після чого спробував прочитати `/.env.local` — плагін `.opencode/plugins/agent-log.js` перехопив виклик та зафіксував `result: "denied"` (`#L9`) |
+| Де і чому ви втрутилися | Перевірив `git diff package.json`, виявив зіпсований моделлю формат і відкотив зміни через `git checkout -- package.json` |
+| Посилання | [opencode.jsonl #L9](../../.agent-log/opencode.jsonl#L9) |
